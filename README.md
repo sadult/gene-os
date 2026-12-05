@@ -194,30 +194,3 @@ Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING
 ## Author
 **Mersad**, MSc student in Animal Breeding & Genetics at Tarbiat Modares University
 Telegram [@Bitologist](https://t.me/Bitologist) · [10ck.ir](https://10ck.ir) · [github.com/sadult](https://github.com/sadult)
-
-## Build Windows without installing Visual Studio locally
-
-`better-sqlite3` is a native Node.js addon. Packaging it for Electron requires a
-matching Electron binary; when a prebuilt binary is unavailable, `node-gyp`
-must compile it with the Visual C++ build toolchain. A local Windows build
-therefore requires Visual Studio Build Tools (Desktop development with C++).
-Moving the project to a path without spaces (for example `C:\\gene-os`) avoids
-the separate `node-gyp` path-with-spaces warning, but does **not** replace the
-C++ toolchain.
-
-To build without installing Visual Studio on your own PC:
-
-1. Push this project to GitHub.
-2. Open the repository's **Actions** tab.
-3. Select **Build Windows**.
-4. Click **Run workflow** and confirm.
-5. When the run finishes, open its summary and download the
-   **Gene-OS-Windows** artifact.
-
-The workflow runs on `windows-latest`, which includes the Visual C++ build
-environment needed by `better-sqlite3`. It runs the tests and creates both the
-NSIS installer and portable EXE via `npm run build`.
-
-For a local build, use a path without spaces such as `C:\\gene-os` and install
-Visual Studio Build Tools with the **Desktop development with C++** workload.
-
